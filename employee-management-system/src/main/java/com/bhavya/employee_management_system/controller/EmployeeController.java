@@ -20,9 +20,9 @@ public class EmployeeController {
 
     @PostMapping
     public ResponseEntity<EmployeeDTO> createEmployee(
-            @Valid @RequestBody EmployeeDTO employeeDTO) {
+            @Valid @RequestBody EmployeeDTO employeeDTO) { //Converting JSON to DTO
 
-        EmployeeDTO savedEmployee = employeeService.createEmployee(employeeDTO);
+        EmployeeDTO savedEmployee = employeeService.createEmployee(employeeDTO);  //Adding the data POST
 
         return new ResponseEntity<>(savedEmployee, HttpStatus.CREATED);
     }
@@ -30,20 +30,18 @@ public class EmployeeController {
     @GetMapping
     public ResponseEntity<List<EmployeeDTO>> getAllEmployees() {
 
-        return ResponseEntity.ok(employeeService.getAllEmployees());
+        return ResponseEntity.ok(employeeService.getAllEmployees());   //Fetching all the data GET Request
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<EmployeeDTO> getEmployeeById(
-            @PathVariable Long id) {
+            @PathVariable Long id) {  //taking the id here from GET request and gettingEmployeebyID
 
         return ResponseEntity.ok(employeeService.getEmployeeById(id));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<EmployeeDTO> updateEmployee(
-            @PathVariable Long id,
-            @Valid @RequestBody EmployeeDTO employeeDTO) {
+    public ResponseEntity<EmployeeDTO> updateEmployee(@PathVariable Long id, @Valid @RequestBody EmployeeDTO employeeDTO) {
 
         EmployeeDTO updatedEmployee =
                 employeeService.updateEmployee(id, employeeDTO);
